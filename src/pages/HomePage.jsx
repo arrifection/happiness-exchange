@@ -208,21 +208,34 @@ export default function HomePage({ currentUser, items = [], loadingItems = false
           <a href="#impact">Impact</a>
         </div>
 
-        <Link to={navCtaTo} className="he-nav-cta">
-          {navCtaLabel}
-        </Link>
+        <div className="he-nav-right">
+          {currentUser ? (
+            <Link to={navCtaTo} className="he-nav-cta">
+              {navCtaLabel}
+            </Link>
+          ) : (
+            <div className="he-nav-auth">
+              <Link to="/login" className="he-nav-login">
+                Log in
+              </Link>
+              <Link to="/signup" className="he-nav-cta">
+                Sign up
+              </Link>
+            </div>
+          )}
 
-        <button
-          type="button"
-          className={`he-nav-mobile-toggle ${mobileMenuOpen ? 'active' : ''}`}
-          aria-label="Toggle menu"
-          aria-expanded={mobileMenuOpen}
-          onClick={() => setMobileMenuOpen((open) => !open)}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
+          <button
+            type="button"
+            className={`he-nav-mobile-toggle ${mobileMenuOpen ? 'active' : ''}`}
+            aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
+            onClick={() => setMobileMenuOpen((open) => !open)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
       </nav>
 
       <div className={`he-nav-mobile-menu ${mobileMenuOpen ? 'active' : ''}`}>
@@ -231,9 +244,20 @@ export default function HomePage({ currentUser, items = [], loadingItems = false
         <Link to="/swaps" onClick={() => setMobileMenuOpen(false)}>Exchange</Link>
         <a href="#get">Get Happiness</a>
         <a href="#impact">Impact</a>
-        <Link to={navCtaTo} className="he-nav-mobile-cta">
-          {navCtaLabel}
-        </Link>
+        {currentUser ? (
+          <Link to={navCtaTo} className="he-nav-mobile-cta">
+            {navCtaLabel}
+          </Link>
+        ) : (
+          <div className="he-nav-mobile-auth">
+            <Link to="/signup" className="he-nav-mobile-cta" onClick={() => setMobileMenuOpen(false)}>
+              Sign up
+            </Link>
+            <Link to="/login" className="he-nav-mobile-login" onClick={() => setMobileMenuOpen(false)}>
+              Log in
+            </Link>
+          </div>
+        )}
       </div>
 
       <section className="he-hero">

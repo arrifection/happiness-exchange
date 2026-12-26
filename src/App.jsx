@@ -1250,8 +1250,8 @@ export default function App() {
                   ))}
                 </nav>
 
-                {/* Profile and Notifications — never on auth pages */}
-                <div className="flex min-w-0 flex-1 items-center justify-end gap-2 md:gap-3">
+                {/* Profile/Notifications when signed in, Login/Signup when signed out — never on auth pages */}
+                <div className="flex min-w-0 flex-1 items-center justify-end gap-2 md:gap-2.5">
                   {currentUser && !isAuthPage ? (
                     <>
                       <NotificationBell />
@@ -1266,6 +1266,21 @@ export default function App() {
                         <svg className="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.2">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 7.5a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0" />
                         </svg>
+                      </NavLink>
+                    </>
+                  ) : !isAuthPage ? (
+                    <>
+                      <NavLink
+                        to="/login"
+                        className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-he-border px-3.5 py-1.5 text-[12px] font-bold text-he-ink transition-all duration-200 hover:border-he-purple hover:bg-he-surface-soft hover:text-he-purple md:px-4 md:text-[13px]"
+                      >
+                        Log in
+                      </NavLink>
+                      <NavLink
+                        to="/signup"
+                        className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-he-purple px-3.5 py-1.5 text-[12px] font-bold text-white shadow-xs transition-all duration-200 hover:bg-[#7b40e6] active:scale-[0.98] md:px-4 md:text-[13px]"
+                      >
+                        Sign up
                       </NavLink>
                     </>
                   ) : null}
