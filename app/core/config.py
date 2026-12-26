@@ -75,7 +75,7 @@ class Settings(BaseSettings):
     # Email (Resend) — shared by main-site verification and admin team invites
     RESEND_API_KEY: str = ""
     EMAIL_FROM: str = Field(
-        default="Happiness Exchange <verify@mail.happyexchange.net>",
+        default="Happiness Exchange <verify@tx.happyexchange.net>",
         validation_alias=AliasChoices("EMAIL_FROM", "RESEND_FROM_EMAIL"),
     )
     APP_BASE_URL: str = "https://www.happyexchange.net"

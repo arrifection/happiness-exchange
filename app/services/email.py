@@ -12,7 +12,7 @@ from app.core.runtime import is_production_environment
 logger = logging.getLogger(__name__)
 
 RESEND_API_URL = "https://api.resend.com/emails"
-VERIFIED_SENDER_DOMAIN = "mail.happyexchange.net"
+VERIFIED_SENDER_DOMAIN = "tx.happyexchange.net"
 
 
 class EmailSendError(Exception):

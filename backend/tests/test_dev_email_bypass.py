@@ -340,6 +340,16 @@ class VerificationEmailTests(TestCase):
         ):
             self.assertEqual(get_email_delivery_mode(), "resend")
 
+    def test_default_sender_domain_uses_tx_subdomain(self):
+        from app.services.email import VERIFIED_SENDER_DOMAIN, get_email_diagnostics
+
+        self.assertEqual(VERIFIED_SENDER_DOMAIN, "tx.happyexchange.net")
+        with patch("app.services.email.settings.EMAIL_FROM", "Happiness Exchange <verify@tx.happyexchange.net>"):
+            diagnostics = get_email_diagnostics()
+        self.assertEqual(diagnostics["expected_sender_domain"], "tx.happyexchange.net")
+        self.assertEqual(diagnostics["email_from_domain"], "tx.happyexchange.net")
+        self.assertTrue(diagnostics["sender_domain_matches_verified"])
+
 
 class LocalSeedGuardTests(TestCase):
     def test_seed_refuses_production(self):
