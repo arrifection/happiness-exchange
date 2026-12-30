@@ -196,7 +196,23 @@
   transform: translateY(-2px);
 }
 
+.he-mkt .auth-label-mobile {
+  display: none;
+}
+
 .he-mkt .menu {
+  display: none;
+}
+
+.he-mkt .menu-icon {
+  display: none;
+}
+
+.he-mkt .nav-menu-auth {
+  display: none;
+}
+
+.he-mkt .rhythm-icon {
   display: none;
 }
 
@@ -1241,6 +1257,545 @@
 
   .he-mkt .phero .actions {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .he-mkt .nav {
+    position: sticky;
+    top: 0;
+  }
+
+  .he-mkt .nav .wrap {
+    width: calc(100% - 24px);
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-block: 10px;
+    position: relative;
+  }
+
+  .he-mkt .brand {
+    order: 1;
+    min-width: 0;
+    flex-shrink: 1;
+    gap: 7px;
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .he-mkt .brand span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .he-mkt .brand svg {
+    width: 30px;
+    height: auto;
+    flex-shrink: 0;
+  }
+
+  .he-mkt .auth {
+    order: 2;
+    width: auto;
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  .he-mkt .auth .login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 13px;
+    white-space: nowrap;
+    border-color: var(--pd);
+    background: var(--pd);
+    color: #fff;
+  }
+
+  .he-mkt .auth .signup {
+    display: none;
+  }
+
+  .he-mkt .auth-label-desktop {
+    display: none;
+  }
+
+  .he-mkt .auth-label-mobile {
+    display: inline;
+  }
+
+  .he-mkt .menu {
+    order: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0;
+    flex-shrink: 0;
+    border-radius: 99px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--n);
+    cursor: pointer;
+  }
+
+  .he-mkt .menu-text {
+    display: none;
+  }
+
+  .he-mkt .menu-icon {
+    display: block;
+  }
+
+  .he-mkt .nav nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: -12px;
+    right: -12px;
+    width: auto;
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 6px 16px 18px;
+    background: #ffffff;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 18px 36px rgba(26, 26, 46, 0.12);
+    z-index: 60;
+  }
+
+  .he-mkt .nav nav.open {
+    display: flex;
+  }
+
+  .he-mkt .nav nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    width: 100%;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+    background: none;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .he-mkt .nav nav a:first-child {
+    border-top: none;
+  }
+
+  .he-mkt .nav nav .nav-menu-auth {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 12px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  .he-mkt .nav nav .nav-menu-auth a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 99px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .he-mkt .nav nav .nav-menu-auth .login {
+    border: 1.5px solid #cdbcf6;
+    background: transparent;
+    color: var(--pd);
+  }
+
+  .he-mkt .nav nav .nav-menu-auth .signup {
+    border: 1.5px solid var(--pd);
+    background: var(--pd);
+    color: #fff;
+  }
+
+  .he-mkt .rhythm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    max-width: 320px;
+    margin: 22px auto 6px;
+  }
+
+  .he-mkt .rhythm i {
+    display: none;
+  }
+
+  .he-mkt .rhythm-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 8px 10px;
+    border-radius: 99px;
+    background: var(--t);
+    border: 1px solid var(--line);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--n);
+    white-space: nowrap;
+  }
+
+  .he-mkt .rhythm-icon {
+    display: block;
+    color: var(--pd);
+    flex-shrink: 0;
+  }
+
+  /* Consistent compact mobile spacing across all marketing pages */
+  .he-mkt .wrap,
+  .he-mkt .page {
+    width: calc(100% - 40px);
+    max-width: none;
+  }
+
+  .he-mkt .hero,
+  .he-mkt .hero.home,
+  .he-mkt .hero.phero {
+    padding-block: 28px 34px;
+  }
+
+  .he-mkt .hero + .sec {
+    padding-top: 34px;
+  }
+
+  .he-mkt .sec {
+    padding-block: 34px;
+  }
+
+  .he-mkt .grow {
+    padding-block: 32px;
+  }
+
+  .he-mkt .page {
+    padding-block: 28px 40px;
+  }
+
+  .he-mkt .page h2 {
+    margin-top: 30px;
+    margin-bottom: 10px;
+  }
+
+  .he-mkt .bob-logo svg {
+    width: 66px;
+    height: auto;
+  }
+
+  .he-mkt .kicker {
+    margin-top: 8px;
+    margin-bottom: 6px;
+    font-size: 12px;
+  }
+
+  .he-mkt .hero h1,
+  .he-mkt .hero.home h1,
+  .he-mkt .hero.phero h1,
+  .he-mkt .page h1 {
+    margin-top: 6px;
+    margin-bottom: 8px;
+  }
+
+  .he-mkt h1,
+  .he-mkt h2 {
+    text-wrap: balance;
+  }
+
+  .he-mkt .he-nowrap {
+    white-space: nowrap;
+  }
+
+  .he-mkt .hero .lead,
+  .he-mkt .hero.home .lead {
+    margin-top: 10px;
+    margin-bottom: 8px;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .he-mkt .hero .soft {
+    margin-bottom: 0;
+  }
+
+  .he-mkt .hero .actions {
+    margin-top: 18px;
+  }
+
+  .he-mkt .rhythm {
+    margin: 16px auto 4px;
+  }
+
+  .he-mkt .head {
+    margin-bottom: 24px;
+  }
+
+  .he-mkt .flow {
+    margin: 22px 0 12px;
+  }
+
+  .he-mkt .journey {
+    width: calc(100% - 40px);
+    padding: 20px 0 24px 36px;
+  }
+
+  .he-mkt .journey::before,
+  .he-mkt .trail {
+    left: 9px;
+  }
+
+  .he-mkt .chap {
+    padding: 24px 0;
+  }
+
+  .he-mkt .dot {
+    left: -34px;
+    top: 32px;
+    width: 16px;
+    height: 16px;
+  }
+
+  .he-mkt .howfull {
+    margin: 16px 0;
+  }
+
+  .he-mkt .howfull li {
+    gap: 16px;
+    padding: 18px 0;
+  }
+
+  .he-mkt .mission {
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .he-mkt .mission > div {
+    padding: 18px;
+  }
+
+  .he-mkt .art {
+    min-height: 0;
+    height: 170px;
+    margin-top: 8px;
+    margin-bottom: 4px;
+    overflow: visible;
+    position: relative;
+  }
+
+  .he-mkt .halo {
+    width: 150px;
+    height: 150px;
+    max-width: 150px;
+  }
+
+  .he-mkt .art-logo {
+    width: 108px;
+    max-width: 108px;
+  }
+
+  .he-mkt .float {
+    padding: 4px 10px;
+    font-size: 11.5px;
+    box-shadow: 0 6px 16px #6b3bd118;
+  }
+
+  .he-mkt .f1 {
+    left: 2%;
+    top: 16%;
+  }
+
+  .he-mkt .f2 {
+    right: 2%;
+    top: 28%;
+  }
+
+  .he-mkt .f3 {
+    left: 6%;
+    bottom: 10%;
+  }
+
+  .he-mkt .split {
+    gap: 18px;
+  }
+
+  .he-mkt .phero .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .he-mkt .phero .actions .btn {
+    min-height: 42px;
+    padding: 8px 14px;
+    font-size: 14px;
+    width: 100%;
+  }
+
+  .he-mkt .role-tab {
+    padding: 12px;
+    gap: 10px;
+    border-radius: 16px;
+    font-size: 14px;
+  }
+
+  .he-mkt .role-tab .ico {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+
+  .he-mkt .role-tab .ico svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .he-mkt .panel {
+    padding: 20px 16px;
+    border-radius: 18px;
+  }
+
+  .he-mkt .panel h3 {
+    font-size: 17px;
+  }
+
+  .he-mkt .panel p {
+    font-size: 14.5px;
+    line-height: 1.55;
+    margin-bottom: 10px;
+  }
+
+  .he-mkt .panel .chips li {
+    padding: 4px 11px;
+    font-size: 12.5px;
+  }
+
+  .he-mkt .panel .btn {
+    min-height: 42px;
+    padding: 8px 18px;
+    font-size: 14px;
+  }
+
+  .he-mkt .chips.big {
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .he-mkt .chips.big li {
+    font-size: 13px;
+    padding: 6px 12px;
+  }
+
+  .he-mkt .applybox {
+    padding: 18px 14px;
+    border-radius: 20px;
+  }
+
+  .he-mkt .applybox h2 {
+    font-size: 21px;
+    margin-bottom: 4px;
+  }
+
+  .he-mkt .applybox > p.soft {
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+
+  .he-mkt .bar {
+    height: 6px;
+    margin-bottom: 16px;
+  }
+
+  .he-mkt form.inquiry-form {
+    gap: 11px;
+  }
+
+  .he-mkt form.inquiry-form label {
+    gap: 4px;
+    font-size: 13.5px;
+  }
+
+  .he-mkt form.inquiry-form input,
+  .he-mkt form.inquiry-form select,
+  .he-mkt form.inquiry-form textarea {
+    padding: 9px 12px;
+    border-radius: 11px;
+    font-size: 14px;
+    min-height: 40px;
+  }
+
+  .he-mkt form.inquiry-form textarea {
+    min-height: 76px;
+  }
+
+  .he-mkt form.inquiry-form .btn {
+    min-height: 44px;
+    padding: 10px 18px;
+    font-size: 14.5px;
+    margin-top: 4px;
+  }
+
+  .he-mkt form.inquiry-form .note {
+    font-size: 12.5px;
+    margin-bottom: 0;
+  }
+
+  .he-mkt .foot {
+    padding-block: 36px;
+  }
+}
+
+@media (max-width: 360px) {
+  .he-mkt .nav .wrap {
+    gap: 6px;
+  }
+
+  .he-mkt .brand {
+    font-size: 13.5px;
+    gap: 6px;
+  }
+
+  .he-mkt .brand svg {
+    width: 26px;
+  }
+
+  .he-mkt .auth .login {
+    padding: 0 11px;
+    font-size: 12.5px;
+  }
+
+  .he-mkt .rhythm {
+    gap: 8px;
+  }
+
+  .he-mkt .rhythm-item {
+    font-size: 12.5px;
+    gap: 5px;
+    padding: 8px 8px;
   }
 }
 

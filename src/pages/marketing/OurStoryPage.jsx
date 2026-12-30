@@ -58,7 +58,7 @@ export default function OurStoryPage({ currentUser }) {
               <BrandMarkSvg width={96} title="Happy Exchange" />
             </div>
             <p className="kicker rise d1">Our Story</p>
-            <h1 className="rise d2">Why we built Happy Exchange</h1>
+            <h1 className="rise d2">Why we built <span className="he-nowrap">Happy Exchange</span></h1>
             <p className="soft rise d3">Scroll to read it ↓</p>
           </div>
         </section>

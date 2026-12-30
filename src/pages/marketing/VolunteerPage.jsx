@@ -131,7 +131,7 @@ export default function VolunteerPage({ currentUser }) {
           : 'We could not send your application right now.'
         throw new Error(detail)
       }
-      setSuccessMessage('Thank you, we received your request.')
+      setSuccessMessage("Thank you for applying! 💜 We'll reach out to you soon.")
       setForm(INITIAL_FORM)
     } catch (err) {
       setErrorMessage(

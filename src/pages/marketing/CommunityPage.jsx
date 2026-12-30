@@ -49,7 +49,7 @@ export default function CommunityPage({ currentUser }) {
           : 'We could not send your request right now.'
         throw new Error(detail)
       }
-      setSuccessMessage('Thank you, we received your request.')
+      setSuccessMessage("Thank you for reaching out! 💜 We'll get in touch with you soon.")
       setForm(INITIAL_FORM)
     } catch (err) {
       setErrorMessage(

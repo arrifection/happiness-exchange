@@ -5,7 +5,7 @@ export const OG_IMAGE_HEIGHT = 630
 export const SITE_NAME = 'Happiness Exchange'
 
 export const DEFAULT_META = {
-  title: 'Happiness Exchange | Share & Receive Free Items',
+  title: 'Happy Exchange — Share what you can. Ask for what you need.',
   description:
     'Give what you don\'t need. Receive what you do. A trusted community platform for free item sharing in Pakistan and Saudi Arabia.',
   image: OG_IMAGE_URL,
@@ -14,7 +14,7 @@ export const DEFAULT_META = {
 
 export const PAGE_META = {
   '/': {
-    title: 'HappinessExchange — Give & Get Happiness',
+    title: 'Happy Exchange — Share what you can. Ask for what you need.',
     description: DEFAULT_META.description,
     image: OG_IMAGE_URL,
     url: `${SITE_URL}/`,

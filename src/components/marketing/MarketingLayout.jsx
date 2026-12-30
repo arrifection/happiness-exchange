@@ -44,11 +44,21 @@ export default function MarketingLayout({ currentUser, children }) {
             <button
               type="button"
               className="menu"
+              aria-label="Menu"
               aria-expanded={menuOpen}
               aria-controls="he-mkt-nav-links"
               onClick={() => setMenuOpen((open) => !open)}
             >
-              Menu
+              <span className="menu-text">Menu</span>
+              {menuOpen ? (
+                <svg className="menu-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              ) : (
+                <svg className="menu-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+              )}
             </button>
 
             <nav id="he-mkt-nav-links" className={menuOpen ? 'open' : ''}>
@@ -58,15 +68,25 @@ export default function MarketingLayout({ currentUser, children }) {
                   to={link.to}
                   end={Boolean(link.end)}
                   className={({ isActive }) => (isActive ? 'active' : '')}
+                  onClick={() => setMenuOpen(false)}
                 >
                   {link.label}
                 </NavLink>
               ))}
+              <div className="nav-menu-auth">
+                <Link className="login" to="/login" onClick={() => setMenuOpen(false)}>
+                  Log in
+                </Link>
+                <Link className="signup" to="/signup" onClick={() => setMenuOpen(false)}>
+                  Sign up
+                </Link>
+              </div>
             </nav>
 
             <div className="auth">
               <Link className="login" to="/login">
-                Log in
+                <span className="auth-label-desktop">Log in</span>
+                <span className="auth-label-mobile">Sign in</span>
               </Link>
               <Link className="signup" to="/signup">
                 Sign up
