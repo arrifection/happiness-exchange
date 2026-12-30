@@ -29,6 +29,7 @@ from app.api.routes.need_requests import router as need_requests_router
 from app.api.routes.exchange_offers import router as exchange_offers_router
 from app.api.routes.exchange_transactions import router as exchange_transactions_router
 from app.api.routes.shipments import router as shipments_router
+from app.api.routes.inquiries import router as inquiries_router
 # ── Admin routes ──────────────────────────────────────────────────────────────
 from app.api.routes.admin.auth      import router as admin_auth_router
 from app.api.routes.admin.users     import router as admin_users_router
@@ -126,6 +127,7 @@ app.include_router(need_requests_router, prefix="/api", tags=["Need Requests"])
 app.include_router(exchange_offers_router, prefix="/api", tags=["Exchange Offers"])
 app.include_router(exchange_transactions_router, prefix="/api", tags=["Exchange Transactions"])
 app.include_router(shipments_router, prefix="/api", tags=["Shipments"])
+app.include_router(inquiries_router, prefix="/api", tags=["Inquiries"])
 
 # ── Local demo sandbox (development only) ─────────────────────────────────────
 # Not mounted at all unless LOCAL_DEMO_MODE is on and the process is non-production.

@@ -10,7 +10,12 @@ import MessagingDisabledPage from './pages/MessagingDisabledPage.jsx'
 import DashboardPage from './pages/DashboardPage.jsx'
 import GiveItemPage from './pages/GiveItemPage.jsx'
 import NeedsBoardPage from './pages/NeedsBoardPage.jsx'
-import HomePage from './pages/HomePage.jsx'
+import LandingHomePage from './pages/marketing/LandingHomePage.jsx'
+import OurStoryPage from './pages/marketing/OurStoryPage.jsx'
+import PeoplePage from './pages/marketing/PeoplePage.jsx'
+import HowItWorksPage from './pages/marketing/HowItWorksPage.jsx'
+import CommunityPage from './pages/marketing/CommunityPage.jsx'
+import VolunteerPage from './pages/marketing/VolunteerPage.jsx'
 import ItemDetailsPage from './pages/ItemDetailsPage.jsx'
 import ItemListedSuccessPage from './pages/ItemListedSuccessPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
@@ -215,8 +220,19 @@ export default function App() {
   const [needActionPendingId, setNeedActionPendingId] = useState('')
 
   const isAuthPage = isAuthPagePath(location.pathname)
-  const isMarketingHome = !currentUser && location.pathname === '/'
-  const showAppChrome = !isAuthPage && (Boolean(currentUser) || location.pathname !== '/')
+  const normalizedPathname = location.pathname.replace(/\/+$/, '') || '/'
+  const isMarketingPage = [
+    '/our-story',
+    '/people',
+    '/how-it-works',
+    '/community',
+    '/volunteer',
+    '/privacy',
+    '/contact',
+  ].includes(normalizedPathname)
+  const isMarketingHome = !currentUser && normalizedPathname === '/'
+  const isFullBleedMarketing = isMarketingHome || isMarketingPage
+  const showAppChrome = !isAuthPage && (Boolean(currentUser) || (!isMarketingHome && !isMarketingPage))
 
   useEffect(() => {
     const root = document.documentElement
@@ -1295,7 +1311,7 @@ export default function App() {
           <main className={
             isAuthPage
               ? 'he-auth-main flex flex-1 flex-col'
-              : isMarketingHome
+              : isFullBleedMarketing
               ? 'flex-1 min-w-0 overflow-x-clip'
               : 'app-shell flex-1 min-w-0 overflow-x-clip pt-4 pb-20 md:pb-8'
           }>
@@ -1318,15 +1334,15 @@ export default function App() {
                       ownerActionItemId={ownerActionItemId}
                     />
                   ) : (
-                    <HomePage
-                      items={items} currentUser={currentUser}
-                      getMyRequestForItem={getMyRequestForItem} onCreateRequest={openRequestModal}
-                      loadingItems={loadingItems} itemsError={itemsError}
-                      myRequests={myRequests} ownerRequests={ownerRequests}
-                    />
+                    <LandingHomePage currentUser={currentUser} />
                   )
                 }
               />
+              <Route path="/our-story" element={<OurStoryPage currentUser={currentUser} />} />
+              <Route path="/people" element={<PeoplePage currentUser={currentUser} />} />
+              <Route path="/how-it-works" element={<HowItWorksPage currentUser={currentUser} />} />
+              <Route path="/community" element={<CommunityPage currentUser={currentUser} />} />
+              <Route path="/volunteer" element={<VolunteerPage currentUser={currentUser} />} />
               <Route
                 path="/check-email"
                 element={
@@ -1551,9 +1567,9 @@ export default function App() {
                 path="/signup"
                 element={<SignupPage apiBase={API_BASE} onSuccess={handleAuthSuccess} currentUser={currentUser} />}
               />
-              <Route path="/privacy" element={<PrivacyPage />} />
+              <Route path="/privacy" element={<PrivacyPage currentUser={currentUser} />} />
               <Route path="/terms" element={<TermsPage />} />
-              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/contact" element={<ContactPage currentUser={currentUser} />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </main>

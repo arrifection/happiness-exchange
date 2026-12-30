@@ -84,10 +84,9 @@ export default function LoginPage({ apiBase, onSuccess, currentUser, loadingUser
       formTitle="Log in to your account"
       formDescription="Enter your credentials below to access your dashboard."
       footer={(
-        <p className="m-0 text-xs">
-          New to the community?
-          {' '}
-          <Link className="ml-1 font-bold text-[#8b4cf6] hover:underline" to="/signup">
+        <p className="m-0">
+          New to the community?{' '}
+          <Link className="he-auth-link ml-1" to="/signup">
             Create an account
           </Link>
         </p>
@@ -97,16 +96,16 @@ export default function LoginPage({ apiBase, onSuccess, currentUser, loadingUser
         <LocalDemoSignIn apiBase={apiBase} currentUser={currentUser} onSuccess={onSuccess} />
       ) : null}
 
-      <p className="mb-3 text-center text-[11px] text-[#68766d]">
+      <p className="he-auth-alt-note">
         New here?{' '}
-        <Link to="/signup" className="font-bold text-[#8b4cf6] hover:underline">
+        <Link to="/signup" className="he-auth-link">
           Create an account
         </Link>
       </p>
 
-      <form className="grid gap-3" onSubmit={handleSubmit}>
-        <div className="grid gap-1">
-          <label className="text-[9px] font-bold uppercase tracking-widest text-[#8c755f]/80" htmlFor="login-email">
+      <form className="he-auth-form" onSubmit={handleSubmit}>
+        <div className="he-auth-field">
+          <label className="he-auth-label" htmlFor="login-email">
             Email Address
           </label>
           <input
@@ -118,19 +117,16 @@ export default function LoginPage({ apiBase, onSuccess, currentUser, loadingUser
             placeholder="you@email.com"
             autoComplete="email"
             required
-            className="min-h-9 w-full rounded-input border border-[#efe8da] bg-[#fffdfb] px-3.5 text-xs text-[#1f1f1f] outline-none transition focus:border-[#8b4cf6] focus:ring-2 focus:ring-[#8b4cf6]/10"
+            className="he-auth-input"
           />
         </div>
 
-        <div className="grid gap-1">
-          <div className="flex items-center justify-between gap-2">
-            <label className="text-[9px] font-bold uppercase tracking-widest text-[#8c755f]/80" htmlFor="login-password">
+        <div className="he-auth-field">
+          <div className="he-auth-row">
+            <label className="he-auth-label" htmlFor="login-password">
               Password
             </label>
-            <Link
-              to="/forgot-password"
-              className="text-[10px] font-semibold text-[#8b4cf6] hover:underline"
-            >
+            <Link to="/forgot-password" className="he-auth-subtle-link">
               Forgot password?
             </Link>
           </div>
@@ -142,23 +138,15 @@ export default function LoginPage({ apiBase, onSuccess, currentUser, loadingUser
             placeholder="••••••••"
             autoComplete="current-password"
             required
-            className="min-h-9 w-full rounded-input border border-[#efe8da] bg-[#fffdfb] px-3.5 text-xs text-[#1f1f1f] outline-none transition focus:border-[#8b4cf6] focus:ring-2 focus:ring-[#8b4cf6]/10"
+            className="he-auth-input"
           />
         </div>
 
-        <button
-          type="submit"
-          disabled={submitting}
-          className="relative mt-0.5 flex min-h-9 w-full items-center justify-center overflow-hidden rounded-btn bg-[#8b4cf6] px-6 text-xs font-bold uppercase tracking-widest text-white shadow-xs transition hover:bg-[#7b40e6] active:scale-[0.98] disabled:opacity-60"
-        >
+        <button type="submit" disabled={submitting} className="he-auth-submit">
           {submitting ? 'Signing in...' : 'Sign In'}
         </button>
 
-        {error ? (
-          <div className="rounded-xl border border-[#c65d4a]/20 bg-[#c65d4a]/5 p-2.5 text-center text-[10px] font-bold uppercase tracking-widest text-[#c65d4a]">
-            {error}
-          </div>
-        ) : null}
+        {error ? <div className="he-auth-error" role="alert">{error}</div> : null}
       </form>
     </AuthShell>
   )

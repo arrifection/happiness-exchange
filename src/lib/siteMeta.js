@@ -119,6 +119,36 @@ export const PAGE_META = {
     image: OG_IMAGE_URL,
     url: `${SITE_URL}/verify-email`,
   },
+  '/our-story': {
+    title: 'Our Story — Happy Exchange',
+    description: 'Why we built Happy Exchange: a free, dignified, community-driven sharing platform.',
+    image: OG_IMAGE_URL,
+    url: `${SITE_URL}/our-story`,
+  },
+  '/people': {
+    title: 'The People Behind the Dream — Happy Exchange',
+    description: 'Meet the founders and technical advisor behind Happy Exchange.',
+    image: OG_IMAGE_URL,
+    url: `${SITE_URL}/people`,
+  },
+  '/how-it-works': {
+    title: 'How It Works — Happy Exchange',
+    description: 'Five simple steps to give, ask for, and exchange useful items.',
+    image: OG_IMAGE_URL,
+    url: `${SITE_URL}/how-it-works`,
+  },
+  '/community': {
+    title: 'Our Community — Happy Exchange',
+    description: 'Join the Happy Exchange community as a member, volunteer, or supporter.',
+    image: OG_IMAGE_URL,
+    url: `${SITE_URL}/community`,
+  },
+  '/volunteer': {
+    title: 'Volunteer — Happy Exchange',
+    description: 'Give a little of your time and skills to help build Happy Exchange.',
+    image: OG_IMAGE_URL,
+    url: `${SITE_URL}/volunteer`,
+  },
 }
 
 const PREFIX_META = [

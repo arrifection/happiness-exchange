@@ -6,14 +6,15 @@ export default function CountrySelect({
   onChange,
   disabled = false,
   label = 'Your country',
+  options = COUNTRIES,
 }) {
   return (
     <div className="grid gap-1.5">
       <span className="text-[10px] font-bold uppercase tracking-widest text-[#a07d22] dark:text-he-yellow">
         {label}
       </span>
-      <div className="grid grid-cols-2 gap-2">
-        {COUNTRIES.map((country) => {
+      <div className={`grid gap-2 ${options.length === 1 ? 'grid-cols-1' : 'grid-cols-2'}`}>
+        {options.map((country) => {
           const selected = value === country
           return (
             <button

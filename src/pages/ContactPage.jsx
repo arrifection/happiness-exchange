@@ -1,51 +1,76 @@
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 
-import LegalPageLayout from '../components/LegalPageLayout.jsx'
-import { Button } from '../components/ui.jsx'
+import MarketingLayout from '../components/marketing/MarketingLayout.jsx'
+import { useScrollReveal } from '../components/marketing/useScrollReveal.js'
 
-export default function ContactPage() {
+export default function ContactPage({ currentUser }) {
+  const containerRef = useRef(null)
+  useScrollReveal(containerRef, [])
+
   return (
-    <LegalPageLayout
-      title="Contact Us"
-      subtitle="Reach the Happiness Exchange team for support, safety reports, or partnership inquiries."
-    >
-      <p>
-        We&apos;re a small team building a trusted giving community in Pakistan and Saudi Arabia.
-        For the fastest response, email us with your account email and a short description of the issue.
-      </p>
+    <MarketingLayout currentUser={currentUser}>
+      <div className="page" ref={containerRef}>
+        <article>
+          <h1 className="fx">Contact Us</h1>
+          <p className="lead fx">
+            We&apos;re a small team building a trusted giving community in Pakistan and Saudi
+            Arabia. We&apos;re always happy to hear from you!
+          </p>
 
-      <h2>General support</h2>
-      <p>
-        <a href="mailto:hello@happinessexchange.pk" className="font-medium text-he-purple hover:underline">
-          hello@happinessexchange.pk
-        </a>
-      </p>
-      <p>Typical response time: 1–2 business days.</p>
+          <h2 className="fx">General Support</h2>
+          <p className="fx">
+            <strong>Email:</strong>{' '}
+            <a href="mailto:info@happyexchange.net">info@happyexchange.net</a>
+            <br />
+            <strong>WhatsApp:</strong>{' '}
+            <a
+              href="https://wa.me/923064227567"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              +92 306 4227567
+            </a>
+          </p>
+          <p className="soft fx">We typically respond within 1–2 business days.</p>
 
-      <h2>What to include</h2>
-      <ul>
-        <li>Your registered email address</li>
-        <li>Listing or conversation ID (if relevant)</li>
-        <li>Screenshots only when they help explain the issue</li>
-      </ul>
+          <h2 className="fx">Need Help?</h2>
+          <p className="fx">
+            When contacting us, please include your registered email and a short description of
+            your issue. You can also share relevant screenshots if needed.
+          </p>
 
-      <h2>Safety &amp; abuse reports</h2>
-      <p>
-        If you see suspicious listings, harassment, or unsafe behavior, report it in the app when possible and email us immediately.
-        For urgent safety concerns, contact local authorities first.
-      </p>
+          <h2 className="fx">Safety Concerns</h2>
+          <p className="fx">
+            For suspicious listings, harassment, or unsafe behaviour, contact us immediately. For
+            urgent emergencies, please contact local authorities first.
+          </p>
 
-      <h2>Privacy &amp; legal</h2>
-      <p>
-        See our <Link to="/privacy" className="font-medium text-he-purple hover:underline">Privacy Policy</Link>
-        {' '}and <Link to="/terms" className="font-medium text-he-purple hover:underline">Terms of Use</Link>.
-      </p>
+          <h2 className="fx">More Information</h2>
+          <p className="fx">
+            <Link to="/privacy">Privacy Policy</Link>
+            {' · '}
+            <Link to="/terms">Terms of Use</Link>
+          </p>
 
-      <div className="pt-2">
-        <Button as="link" to="/browse" variant="secondary" className="h-10 px-6 text-xs">
-          Browse community listings
-        </Button>
+          <div className="actions fx">
+            <a className="btn" href="mailto:info@happyexchange.net">
+              Email Us
+            </a>
+            <a
+              className="btn warm"
+              href="https://wa.me/923064227567"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp
+            </a>
+            <Link className="btn line" to="/">
+              Back to Home
+            </Link>
+          </div>
+        </article>
       </div>
-    </LegalPageLayout>
+    </MarketingLayout>
   )
 }

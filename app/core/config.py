@@ -84,6 +84,7 @@ class Settings(BaseSettings):
         validation_alias=AliasChoices("ADMIN_PANEL_URL", "ADMIN_BASE_URL"),
     )
     ENABLE_EMAIL_DIAGNOSTICS: bool = False
+    INQUIRY_EMAIL_TO: str = ""
 
     # Can be overridden via env: ALLOWED_ORIGINS=https://a.vercel.app,https://b.vercel.app
     ALLOWED_ORIGINS: List[str] = [

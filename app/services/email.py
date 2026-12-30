@@ -1,3 +1,4 @@
+import html as html_lib
 import logging
 import re
 import smtplib
@@ -143,7 +144,26 @@ ROLE_LABELS = {
 }
 
 
-def _post_resend_email(to_email: str, subject: str, html: str, plain_text: str) -> bool:
+def _sanitize_header_email(raw: str | None) -> str | None:
+    """Validate and sanitize an optional Reply-To address to prevent header injection."""
+    if not raw:
+        return None
+    value = raw.strip()
+    if any(ch in value for ch in ("\r", "\n", "\x00", ",", ";", "<", ">")):
+        return None
+    if "@" not in value or len(value) > 254 or any(ch.isspace() for ch in value):
+        return None
+    return value
+
+
+def _post_resend_email(
+    to_email: str,
+    subject: str,
+    html: str,
+    plain_text: str,
+    *,
+    reply_to: str | None = None,
+) -> bool:
     """
     Send email via Resend.
 
@@ -181,6 +201,9 @@ def _post_resend_email(to_email: str, subject: str, html: str, plain_text: str) 
         "html": html,
         "text": plain_text,
     }
+    safe_reply_to = _sanitize_header_email(reply_to)
+    if safe_reply_to:
+        payload["reply_to"] = safe_reply_to
 
     logger.info(
         "Sending Resend email to=%s from=%s subject=%s",
@@ -246,7 +269,14 @@ def _post_resend_email(to_email: str, subject: str, html: str, plain_text: str) 
         raise EmailSendError(f"Unexpected email send error: {exc}") from exc
 
 
-def _post_smtp_email(to_email: str, subject: str, html: str, plain_text: str) -> bool:
+def _post_smtp_email(
+    to_email: str,
+    subject: str,
+    html: str,
+    plain_text: str,
+    *,
+    reply_to: str | None = None,
+) -> bool:
     """Send email through a local SMTP sink such as Mailpit.
 
     Used only in non-production. Failures fall back to the terminal so local
@@ -261,6 +291,9 @@ def _post_smtp_email(to_email: str, subject: str, html: str, plain_text: str) ->
     message["From"] = email_from
     message["To"] = normalized_to
     message["Subject"] = subject
+    safe_reply_to = _sanitize_header_email(reply_to)
+    if safe_reply_to:
+        message["Reply-To"] = safe_reply_to
     message.set_content(plain_text)
     message.add_alternative(html, subtype="html")
 
@@ -294,12 +327,77 @@ def _post_smtp_email(to_email: str, subject: str, html: str, plain_text: str) ->
         return False
 
 
-def _deliver_email(to_email: str, subject: str, html: str, plain_text: str) -> bool:
+def _deliver_email(
+    to_email: str,
+    subject: str,
+    html: str,
+    plain_text: str,
+    *,
+    reply_to: str | None = None,
+) -> bool:
     """Route email to local SMTP, Resend, or the terminal fallback."""
     mode = get_email_delivery_mode()
     if mode == "smtp":
-        return _post_smtp_email(to_email, subject, html, plain_text)
-    return _post_resend_email(to_email, subject, html, plain_text)
+        return _post_smtp_email(to_email, subject, html, plain_text, reply_to=reply_to)
+    return _post_resend_email(to_email, subject, html, plain_text, reply_to=reply_to)
+
+
+def send_inquiry_email(
+    *,
+    subject: str,
+    heading: str,
+    fields: list[tuple[str, str]],
+    reply_to: str,
+) -> bool:
+    """Send a Community or Volunteer form submission to INQUIRY_EMAIL_TO.
+
+    Never lets caller choose the recipient. Returns True only when the mail
+    transport accepts the message. Raises EmailSendError when misconfigured
+    or rejected.
+    """
+    recipient = _sanitize_header_email(settings.INQUIRY_EMAIL_TO)
+    if not recipient:
+        raise EmailSendError(
+            "Inquiry recipient email is not configured on the server."
+        )
+
+    safe_reply_to = _sanitize_header_email(reply_to)
+    if not safe_reply_to:
+        raise EmailSendError("Invalid applicant email address.")
+
+    clean_subject = re.sub(r"[\r\n\x00]+", " ", subject).strip()[:160]
+    plain_lines = [heading, ""]
+    html_rows = []
+    for label, value in fields:
+        clean_value = str(value or "").strip()
+        plain_lines.append(f"{label}: {clean_value}")
+        escaped_label = html_lib.escape(label, quote=True)
+        escaped_value = html_lib.escape(clean_value, quote=True).replace("\n", "<br/>")
+        html_rows.append(
+            f"<tr>"
+            f'<td style="padding:8px 12px 8px 0;font-weight:700;vertical-align:top;color:#1a1a2e;">{escaped_label}</td>'
+            f'<td style="padding:8px 0;vertical-align:top;color:#3f3d56;">{escaped_value}</td>'
+            f"</tr>"
+        )
+
+    plain_text = "\n".join(plain_lines)
+    html_body = f"""
+    <html>
+      <body style="font-family: 'Plus Jakarta Sans', sans-serif; line-height: 1.6; color: #1a1a2e;">
+        <h2 style="color: #6b3bd1; margin-bottom: 16px;">{html_lib.escape(heading, quote=True)}</h2>
+        <table style="border-collapse: collapse; width: 100%; max-width: 600px;">
+          {''.join(html_rows)}
+        </table>
+      </body>
+    </html>
+    """
+    return _deliver_email(
+        recipient,
+        clean_subject,
+        html_body,
+        plain_text,
+        reply_to=safe_reply_to,
+    )
 
 
 def _friendly_resend_error(status_code: int, body: str, from_address: str) -> str:

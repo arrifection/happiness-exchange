@@ -87,9 +87,8 @@ export default function SignupPage({ apiBase, onSuccess, currentUser }) {
     }
   }
 
-  const inputClass =
-    'min-h-9 w-full rounded-input border border-[#efe8da] bg-[#fffdfb] px-3 text-xs text-[#1f1f1f] outline-none transition focus:border-[#8b4cf6] focus:ring-2 focus:ring-[#8b4cf6]/10'
-  const labelClass = 'text-[9px] font-bold uppercase tracking-widest text-[#8c755f]/80'
+  const inputClass = 'he-auth-input'
+  const labelClass = 'he-auth-label'
   const hasStartedForm = Object.values(formData).some((value) => String(value || '').trim().length > 0)
   const whatsappError = useMemo(
     () => validateWhatsAppInput(formData.whatsapp_number),
@@ -112,7 +111,7 @@ export default function SignupPage({ apiBase, onSuccess, currentUser }) {
     if (whatsappError) return whatsappError
     if (formData.password.length < 8) return 'Password must be at least 8 characters.'
     if (formData.password !== formData.confirmPassword) return 'Passwords must match to continue.'
-    if (!formData.country) return 'Choose Pakistan or Saudi Arabia.'
+    if (!formData.country) return 'Choose your country.'
     return ''
   }, [formData, whatsappError])
 
@@ -129,9 +128,9 @@ export default function SignupPage({ apiBase, onSuccess, currentUser }) {
       formTitle="Your Details"
       formDescription="Fill in your information to get started."
       footer={(
-        <p className="m-0 text-xs">
+        <p className="m-0">
           Already a member?{' '}
-          <Link className="ml-1 font-bold text-[#8b4cf6] hover:underline" to="/login">
+          <Link className="he-auth-link ml-1" to="/login">
             Sign in here
           </Link>
         </p>
@@ -160,8 +159,9 @@ export default function SignupPage({ apiBase, onSuccess, currentUser }) {
             onChange={(country) => setFormData((current) => ({ ...current, country }))}
             disabled={submitting}
             label="Country"
+            options={['Pakistan']}
           />
-          <p className="m-0 text-[10px] leading-relaxed text-[#68766d]">
+          <p className="he-auth-hint">
             Saved on your account. You will only see cities from this country when requesting or swapping items.
           </p>
         </div>
@@ -231,7 +231,7 @@ export default function SignupPage({ apiBase, onSuccess, currentUser }) {
             className={inputClass}
           />
           {formData.confirmPassword && formData.password !== formData.confirmPassword ? (
-            <p className="text-[9px] font-bold text-[#c65d4a]">Passwords don&apos;t match yet.</p>
+            <p className="he-auth-signup-status he-auth-signup-status-warning">Passwords don&apos;t match yet.</p>
           ) : null}
         </div>
 
