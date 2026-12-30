@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 
 import { AuthShell } from '../components/AuthShell.jsx'
-import CountrySelect from '../components/CountrySelect.jsx'
 import PasswordField from '../components/PasswordField.jsx'
 import { validateWhatsAppInput } from '../lib/whatsappRequirement.js'
 import { DEFAULT_COUNTRY } from '../lib/locations.js'
@@ -149,17 +148,6 @@ export default function SignupPage({ apiBase, onSuccess, currentUser }) {
             autoComplete="name"
             required
             className={inputClass}
-          />
-        </div>
-
-        <div className="he-auth-signup-field">
-          <CountrySelect
-            id="signup-country"
-            value={formData.country}
-            onChange={(country) => setFormData((current) => ({ ...current, country }))}
-            disabled={submitting}
-            label=""
-            options={['Pakistan']}
           />
         </div>
 
