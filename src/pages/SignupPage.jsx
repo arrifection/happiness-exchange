@@ -158,12 +158,9 @@ export default function SignupPage({ apiBase, onSuccess, currentUser }) {
             value={formData.country}
             onChange={(country) => setFormData((current) => ({ ...current, country }))}
             disabled={submitting}
-            label="Country"
+            label=""
             options={['Pakistan']}
           />
-          <p className="he-auth-hint">
-            Saved on your account. You will only see cities from this country when requesting or swapping items.
-          </p>
         </div>
 
         <div className="he-auth-signup-field">
