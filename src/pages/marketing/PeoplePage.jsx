@@ -16,36 +16,16 @@ export default function PeoplePage({ currentUser }) {
           <h2 className="fx">Waqas Qasmi</h2>
           <p className="role fx">Founder &amp; Market Advisor</p>
           <p className="fx">
-            Happy Exchange began as Waqas Qasmi&apos;s dream. He believed in the idea and
-            continued to believe in it throughout the journey.
+            Happy Exchange was originally Waqas Qasmi’s idea. He believed in the concept and took
+            the initiative to make it happen.
           </p>
           <p className="fx">
-            His contribution goes far beyond funding. He invested his hard-earned money, time,
-            effort, ideas and, most importantly, his confidence in this dream and in me.
+            He has supported the platform with his time, financial resources and ideas. His
+            encouragement and marketing guidance have also helped us along the way.
           </p>
           <p className="fx">
-            There were moments when I felt low, questioned myself or wasn&apos;t sure how to move
-            forward. But he never lost hope. His patience, encouragement and confidence gave me the
-            strength to keep learning, building and eventually bring this platform to life.
-          </p>
-          <p className="fx">
-            He continuously supports the initiative financially and has guided its direction with
-            valuable ideas and marketing insights. His understanding of the market and his advice
-            have been an important part of making Happy Exchange work.
-          </p>
-          <p className="fx">
-            As Co-Founder, I want to express my sincere gratitude to him. I invested my skills,
-            learning and time into developing this platform; he invested his hard work, earnings,
-            hopes and trust in me.
-          </p>
-          <p className="fx">
-            <strong>
-              Some contributions cannot be measured in money or titles. His belief in this dream is
-              one of them.
-            </strong>
-          </p>
-          <p className="fx">
-            Thank you, Waqas, for not giving up on this dream, and for never giving up on me.
+            His continued support has been an important part of Happy Exchange’s journey, and he
+            remains committed to seeing it grow.
           </p>
 
           <h2 className="fx">Sarah Ahmed</h2>
