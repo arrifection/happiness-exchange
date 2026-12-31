@@ -14,13 +14,13 @@ export function Button({
   ...props
 }) {
   const baseClassName = classes(
-    'inline-flex min-h-9 items-center justify-center rounded-btn px-4 py-2 text-[13px] font-bold normal-case tracking-wide md:uppercase md:tracking-widest transition-all duration-200 active:scale-[0.98]',
-    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-he-purple/20',
+    'inline-flex min-h-10 items-center justify-center rounded-full px-5 py-2 text-[14px] font-bold tracking-normal transition-all duration-300 active:scale-[0.98]',
+    'focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-he-purple/25',
     'disabled:cursor-not-allowed disabled:opacity-60',
-    variant === 'primary' && 'bg-he-purple text-white shadow-sm hover:bg-he-purple-hover hover:shadow-md transition-shadow',
-    variant === 'secondary' && 'border border-he-border bg-he-surface text-he-ink hover:bg-he-surface-soft dark:hover:border-he-border',
-    variant === 'ghost' && 'text-[#7a639d] hover:bg-he-surface-soft hover:text-he-ink dark:text-[#c4b5fd] dark:hover:bg-he-elevated dark:hover:text-he-ink',
-    variant === 'danger' && 'bg-he-danger text-white hover:bg-[#dc2626]',
+    variant === 'primary' && 'bg-he-purple text-white border border-he-purple shadow-[0_6px_18px_-8px_rgba(107,59,209,0.55)] hover:-translate-y-0.5 hover:bg-he-ink hover:border-he-ink hover:shadow-[0_10px_24px_-10px_rgba(26,26,46,0.35)]',
+    variant === 'secondary' && 'border-[1.5px] border-[#cdbcf6] bg-white text-he-purple hover:-translate-y-0.5 hover:bg-he-surface-soft hover:border-he-purple dark:bg-he-surface dark:border-he-border dark:text-[#c4b5fd] dark:hover:bg-he-elevated',
+    variant === 'ghost' && 'text-he-purple hover:bg-he-surface-soft hover:text-he-ink dark:text-[#c4b5fd] dark:hover:bg-he-elevated dark:hover:text-he-ink',
+    variant === 'danger' && 'bg-he-danger text-white border border-he-danger hover:bg-[#9b2c2c]',
     className,
   )
 
@@ -89,14 +89,14 @@ export function SectionHeading({
     <div className={classes('flex flex-col gap-3 sm:flex-row sm:items-end', align === 'between' && 'sm:justify-between')}>
       <div className="max-w-xl">
         {eyebrow ? (
-          <p className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-[#a07d22] dark:text-he-yellow">
+          <p className="mb-1.5 text-[12px] font-bold uppercase tracking-[0.14em] text-he-purple">
             {eyebrow}
           </p>
         ) : null}
-        <h2 className="font-['Plus_Jakarta_Sans',sans-serif] text-lg font-bold tracking-tight text-he-ink sm:text-xl">
+        <h2 className="font-['Plus_Jakarta_Sans',sans-serif] text-xl font-bold tracking-tight text-he-ink sm:text-2xl">
           {title}
         </h2>
-        {description ? <p className="mt-1 text-xs leading-relaxed text-he-muted">{description}</p> : null}
+        {description ? <p className="mt-1 text-[14px] leading-relaxed text-he-muted">{description}</p> : null}
       </div>
       {action ? <div className="shrink-0">{action}</div> : null}
     </div>
@@ -322,7 +322,7 @@ export function TextField({
 }) {
   return (
     <label className="grid gap-1.5" htmlFor={id}>
-      {label && <span className="text-[10px] font-bold uppercase tracking-widest text-[#a07d22] dark:text-he-yellow">{label}</span>}
+      {label && <span className="text-[13px] font-bold text-he-ink">{label}</span>}
       <input
         id={id}
         name={name}
@@ -332,7 +332,7 @@ export function TextField({
         placeholder={placeholder}
         required={required}
         {...props}
-        className="min-h-10 rounded-input border border-he-border bg-he-input px-3 text-sm text-he-ink outline-none transition placeholder:text-he-soft/60 focus:border-he-purple focus:ring-2 focus:ring-he-purple/10"
+        className="min-h-11 rounded-input border-[1.5px] border-[#bdb6d3] bg-he-input px-3.5 text-[15px] text-he-ink outline-none transition placeholder:text-he-soft/60 focus:border-[#8c57f5] focus:ring-3 focus:ring-[#8c57f5]/15 dark:border-he-border"
       />
     </label>
   )
@@ -350,7 +350,7 @@ export function TextAreaField({
 }) {
   return (
     <label className="grid gap-1.5" htmlFor={id}>
-      {label && <span className="text-[10px] font-bold uppercase tracking-widest text-[#a07d22] dark:text-he-yellow">{label}</span>}
+      {label && <span className="text-[13px] font-bold text-he-ink">{label}</span>}
       <textarea
         id={id}
         name={name}
@@ -359,7 +359,7 @@ export function TextAreaField({
         placeholder={placeholder}
         rows={rows}
         required={required}
-        className="rounded-input border border-he-border bg-he-input px-3 py-2.5 text-sm text-he-ink outline-none transition placeholder:text-he-soft/60 focus:border-he-purple focus:ring-2 focus:ring-he-purple/10"
+        className="rounded-input border-[1.5px] border-[#bdb6d3] bg-he-input px-3.5 py-2.5 text-[15px] text-he-ink outline-none transition placeholder:text-he-soft/60 focus:border-[#8c57f5] focus:ring-3 focus:ring-[#8c57f5]/15 dark:border-he-border"
       />
     </label>
   )
@@ -379,7 +379,7 @@ export function SelectField({
 }) {
   return (
     <label className="grid gap-1.5" htmlFor={id}>
-      {label && <span className="text-[10px] font-bold uppercase tracking-widest text-[#a07d22] dark:text-he-yellow">{label}</span>}
+      {label && <span className="text-[13px] font-bold text-he-ink">{label}</span>}
       <div className="relative">
         <select
           id={id}
@@ -388,7 +388,7 @@ export function SelectField({
           onChange={onChange}
           required={required}
           disabled={disabled}
-          className="h-10 w-full appearance-none rounded-input border border-he-border bg-he-input px-3 pr-10 text-sm text-he-ink outline-none transition focus:border-he-purple focus:ring-2 focus:ring-he-purple/10 disabled:cursor-not-allowed disabled:opacity-60"
+          className="h-11 w-full appearance-none rounded-input border-[1.5px] border-[#bdb6d3] bg-he-input px-3.5 pr-10 text-[15px] text-he-ink outline-none transition focus:border-[#8c57f5] focus:ring-3 focus:ring-[#8c57f5]/15 disabled:cursor-not-allowed disabled:opacity-60 dark:border-he-border"
         >
           {placeholder && <option value="" disabled>{placeholder}</option>}
           {options.map((opt) => {

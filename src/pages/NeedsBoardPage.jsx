@@ -201,18 +201,19 @@ export default function NeedsBoardPage({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-['Plus_Jakarta_Sans',sans-serif] text-lg font-bold tracking-tight text-he-ink md:text-xl">
+          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-he-purple">Ask</p>
+          <h1 className="font-['Plus_Jakarta_Sans',sans-serif] text-2xl font-bold tracking-tight text-he-ink md:text-[28px]">
             Community Needs
           </h1>
-          <p className="text-[10px] text-he-muted md:text-xs">
-            Browse what neighbors need, or post your own request.
+          <p className="mt-0.5 text-sm text-he-muted">
+            Browse what neighbours need, or post your own request with dignity.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Button
             type="button"
             variant="secondary"
-            className="h-8 min-h-0 px-3 text-[10px]"
+            className="min-h-10 px-4 text-xs"
             onClick={() => onRefreshNeedRequests(statusFilter)}
             disabled={loadingNeedRequests}
           >
@@ -220,7 +221,7 @@ export default function NeedsBoardPage({
           </Button>
           <Button
             type="button"
-            className="h-8 min-h-0 px-3 text-[10px]"
+            className="min-h-10 px-5 text-xs"
             onClick={() => {
               if (!currentUser) {
                 navigate('/login')

@@ -201,14 +201,14 @@ export default function ItemCard({
   }
 
   return (
-    <article className="group he-card flex overflow-hidden transition-all duration-300 hover:border-he-purple/30">
-      <div className="relative aspect-square w-20 shrink-0 overflow-hidden bg-he-surface-soft sm:w-24">
+    <article className="group he-card flex overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:border-he-purple/40">
+      <div className="relative w-28 shrink-0 overflow-hidden bg-he-surface-soft sm:w-36">
         {item.status !== 'available' ? (
-          <div className="absolute left-1.5 top-1.5 z-10 origin-top-left scale-85">
+          <div className="absolute left-2 top-2 z-10 origin-top-left scale-90">
             <StatusBadge status={item.status} className="border-0 bg-he-surface/95 shadow-xs backdrop-blur-xs" />
           </div>
         ) : isOwner ? (
-          <div className="absolute left-1.5 top-1.5 z-10 origin-top-left scale-85">
+          <div className="absolute left-2 top-2 z-10 origin-top-left scale-90">
             <StatusBadge status="active" className="border-0 bg-he-surface/95 shadow-xs backdrop-blur-xs" />
           </div>
         ) : null}
@@ -223,7 +223,7 @@ export default function ItemCard({
               <img
                 src={displayImage}
                 alt={item.title}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 onError={() => setImageAvailable(false)}
               />
             </button>
@@ -254,26 +254,31 @@ export default function ItemCard({
         onClose={() => setPreviewOpen(false)}
       />
 
-      <div className="flex min-w-0 flex-1 flex-col justify-between p-2.5 sm:p-3">
-        <div className="space-y-0.5">
-          <div className="flex items-center justify-between gap-2">
-            <Link to={itemHref} className="min-w-0 transition hover:text-[#8b4cf6]">
-              <h3 className="line-clamp-1 font-['Plus_Jakarta_Sans',sans-serif] text-[13px] font-bold leading-tight text-he-ink">
+      <div className="flex min-w-0 flex-1 flex-col justify-between p-3.5 sm:p-4">
+        <div className="space-y-1">
+          <div className="flex items-start justify-between gap-2">
+            <Link to={itemHref} className="min-w-0 transition hover:text-he-purple">
+              <h3 className="line-clamp-1 font-['Plus_Jakarta_Sans',sans-serif] text-[15px] font-bold leading-snug text-he-ink">
                 {item.title}
               </h3>
             </Link>
-            <div className="flex items-center gap-1.5">
-              {isOwner ? <span className="text-[9px] font-bold uppercase tracking-widest text-[#8b4cf6]">Yours</span> : null}
+            <div className="flex items-center gap-1.5 shrink-0">
+              {isOwner ? <span className="rounded-full bg-he-surface-soft px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-he-purple">Yours</span> : null}
               {isOwner ? renderAction() : null}
             </div>
           </div>
 
-            <Link to={itemHref} className="block rounded-lg transition">
-              <div className="mb-1">
-                <ListingModeBadge mode={item.listing_mode} />
-              </div>
-              {!isOwner ? (
-              <div className="mb-1 flex flex-wrap items-center gap-1.5 text-[9px] font-bold uppercase tracking-wide text-[#8c755f]/80">
+          <Link to={itemHref} className="block rounded-lg transition">
+            <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
+              <ListingModeBadge mode={item.listing_mode} />
+              {item.category ? (
+                <span className="rounded-full bg-he-surface-soft px-2 py-0.5 text-[10px] font-semibold text-he-soft">
+                  {item.category}
+                </span>
+              ) : null}
+            </div>
+            {!isOwner ? (
+              <div className="mb-1 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-he-soft">
                 <span>By {item.owner_name}</span>
                 {item.owner_badge ? (
                   <TrustBadge
@@ -285,18 +290,18 @@ export default function ItemCard({
                 ) : null}
               </div>
             ) : null}
-            <p className="line-clamp-2 text-[10px] leading-normal text-he-muted">
+            <p className="line-clamp-2 text-[12.5px] leading-relaxed text-he-muted">
               {item.description}
             </p>
           </Link>
         </div>
 
-        <div className="mt-2 flex flex-row items-center justify-between gap-2 border-t border-he-border/40 pt-2">
+        <div className="mt-3 flex flex-row items-center justify-between gap-2 border-t border-he-border/70 pt-2.5">
           <div className="min-w-0">
-            <Link to={itemHref} className="flex flex-wrap items-center gap-1 rounded-lg transition hover:text-[#8b4cf6]">
-              <span className="text-[9px] font-bold uppercase tracking-tight text-[#8c755f]/70">{item.location_display || item.location}</span>
-              <span className="text-[9px] font-bold uppercase tracking-tight text-[#8c755f]/40">/</span>
-              <span className="text-[9px] font-bold uppercase tracking-tight text-[#8c755f]/70">{item.condition}</span>
+            <Link to={itemHref} className="flex flex-wrap items-center gap-1 rounded-lg transition hover:text-he-purple">
+              <span className="text-[11px] font-semibold text-he-soft">{item.location_display || item.location}</span>
+              <span className="text-[11px] text-he-soft/50">·</span>
+              <span className="text-[11px] font-semibold text-he-soft">{item.condition}</span>
             </Link>
             {!isOwner ? (
               <div className="mt-1">

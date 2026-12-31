@@ -87,21 +87,29 @@ export default function ExchangeOffersPage({ currentUser, token }) {
 
   if (!currentUser) {
     return (
-      <EmptyState
-        icon="items"
-        title="Sign in to view swaps"
-        description="Log in to propose swaps and manage exchange offers."
-        action={<Button as="link" to="/login">Log in</Button>}
-      />
+      <div className="py-6">
+        <EmptyState
+          icon="items"
+          title="Sign in to view swaps"
+          description="Log in to propose swaps and manage exchange offers."
+          action={
+            <div className="flex flex-wrap justify-center gap-2.5">
+              <Button as="link" to="/login">Log in</Button>
+              <Button as="link" to="/signup" variant="secondary">Create account</Button>
+            </div>
+          }
+        />
+      </div>
     )
   }
 
   return (
-    <div className="app-shell mx-auto max-w-4xl space-y-5 px-4 py-6">
-      <Surface className="p-5">
-        <p className="text-[10px] font-bold uppercase tracking-widest text-he-purple">Exchange</p>
-        <h1 className="font-['Plus_Jakarta_Sans',sans-serif] text-xl font-bold text-he-ink">Exchange / Swap</h1>
-        <div className="mt-4 flex flex-wrap gap-2">
+    <div className="mx-auto max-w-4xl space-y-5 pb-6">
+      <Surface className="rounded-[28px] bg-gradient-to-br from-white via-white to-he-surface-soft p-6 sm:p-7 dark:from-he-surface dark:to-[#221c33]">
+        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-he-purple">Exchange</p>
+        <h1 className="mt-1 font-['Plus_Jakarta_Sans',sans-serif] text-2xl font-bold text-he-ink">Exchange / Swap</h1>
+        <p className="mt-1 text-sm text-he-muted">Manage swap offers you send and receive from community members.</p>
+        <div className="mt-4 flex flex-wrap gap-2.5">
           <Button as="link" to="/browse">Browse listings</Button>
           <Button as="link" to="/give?mode=exchange" variant="secondary">Create Exchange listing</Button>
         </div>

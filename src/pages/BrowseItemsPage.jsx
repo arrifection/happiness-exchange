@@ -156,19 +156,21 @@ export default function BrowseItemsPage({
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <h1 className="font-['Plus_Jakarta_Sans',sans-serif] text-lg md:text-xl font-bold tracking-tight text-he-ink">
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-he-purple">Discover</p>
+            <h1 className="font-['Plus_Jakarta_Sans',sans-serif] text-2xl font-bold tracking-tight text-he-ink md:text-[28px]">
               Browse Items
             </h1>
-            <p className="text-[10px] md:text-xs text-he-muted">Find items shared by your community.</p>
+            <p className="mt-0.5 text-sm text-he-muted">Find useful things shared by your community.</p>
           </div>
-          <button
+          <Button
             type="button"
-            className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-he-purple hover:underline"
+            variant="secondary"
+            className="min-h-9 px-4 text-xs"
             onClick={() => onRefreshItems?.(locationPrefs, { ...buildStatusQuery(statusFilter), page: itemsPagination.page })}
             disabled={loadingItems}
           >
             {loadingItems ? 'Refreshing...' : 'Refresh'}
-          </button>
+          </Button>
         </div>
 
         <AnonymousBadge />
@@ -352,7 +354,7 @@ export default function BrowseItemsPage({
         ) : (
           <>
             {loadingItems ? <InlineLoadingNotice label="Updating listings…" /> : null}
-            <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 md:gap-6">
+            <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 md:gap-5">
               {filteredItems.map((item) => (
                 <ItemCard
                   key={item.id}

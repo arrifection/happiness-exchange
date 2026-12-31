@@ -169,8 +169,9 @@ export default function MarketingLayout({ currentUser, children }) {
 
           <div>
             <h4>More</h4>
+            <Link to="/contact">Contact</Link>
             <Link to="/privacy">Privacy Policy</Link>
-            <Link to="/contact">Contact Us</Link>
+            <Link to="/terms">Terms &amp; Conditions</Link>
             <Link to="/people">Team Credits</Link>
           </div>
         </div>
