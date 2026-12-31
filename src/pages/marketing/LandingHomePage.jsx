@@ -1,10 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 
 import BrandMarkSvg from '../../components/BrandMarkSvg.jsx'
 import MarketingLayout from '../../components/marketing/MarketingLayout.jsx'
 import { useScrollReveal } from '../../components/marketing/useScrollReveal.js'
-import { apiUrl } from '../../lib/api.js'
 
 const ACTIVITIES = [
   {
@@ -56,38 +55,42 @@ const VOLUNTEER_PREVIEW_ROLES = [
   'Community Ambassador',
 ]
 
+const COMMUNITY_VALUES = [
+  {
+    title: 'Everyone is equal',
+    description: 'Givers and receivers belong to the same community, treated with dignity and care.',
+    icon: (
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 21s-7-4.4-9.2-8.7C1 8.8 3.2 5 7 5c2.1 0 3.7 1.1 5 2.8C13.3 6.1 14.9 5 17 5c3.8 0 6 3.8 4.2 7.3C19 16.6 12 21 12 21Z" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Privacy comes first',
+    description: 'Home addresses stay private, and our team helps coordinate approved handovers.',
+    icon: (
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+        <path d="m9 12 2 2 4-4" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Room for everyone',
+    description: 'Share an item, spread the word, or lend your time and skills whenever you can.',
+    icon: (
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <circle cx="9" cy="8" r="3" />
+        <circle cx="17" cy="10" r="2.5" />
+        <path d="M3 20c0-4 2.7-6 6-6s6 2 6 6M15 16c1-.5 2-.7 3-.7 2 0 3 1.4 3 4.7" />
+      </svg>
+    ),
+  },
+]
+
 export default function LandingHomePage({ currentUser }) {
   const containerRef = useRef(null)
-  const [impact, setImpact] = useState(null)
-
-  useEffect(() => {
-    let active = true
-    fetch(apiUrl('/api/community/impact'))
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!active || !data || typeof data !== 'object') return
-        setImpact(data)
-      })
-      .catch(() => {
-        /* Fail silently — section stays truthful without invented numbers */
-      })
-    return () => {
-      active = false
-    }
-  }, [])
-
-  const impactRows = useMemo(() => {
-    if (!impact) return []
-    const rows = [
-      { label: 'Items shared', value: impact.items_shared },
-      { label: 'Needs fulfilled', value: impact.needs_fulfilled },
-      { label: 'Active givers', value: impact.active_givers },
-    ]
-    const valid = rows.filter((row) => typeof row.value === 'number' && row.value >= 0)
-    return valid.some((row) => row.value > 0) ? valid : []
-  }, [impact])
-
-  useScrollReveal(containerRef, [impactRows.length])
+  useScrollReveal(containerRef, [])
 
   return (
     <MarketingLayout currentUser={currentUser}>
@@ -231,24 +234,17 @@ export default function LandingHomePage({ currentUser }) {
               </Link>
             </div>
 
-            {impactRows.length > 0 ? (
-              <div className="hm-impact-strip fx" aria-label="Platform activity">
-                {impactRows.map((row) => (
-                  <div key={row.label} className="hm-impact-tile">
-                    <strong>{row.value.toLocaleString()}</strong>
-                    <span>{row.label}</span>
+            <div className="hm-community-pillars fx" aria-label="Community values">
+              {COMMUNITY_VALUES.map((item) => (
+                <div key={item.title} className="hm-pillar-row">
+                  <span className="hm-pillar-icon">{item.icon}</span>
+                  <div>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
                   </div>
-                ))}
-              </div>
-            ) : (
-              <div className="hm-community-note fx">
-                <span className="badge">Growing together</span>
-                <p>
-                  Every shared item, fulfilled need, and kind message helps turn Happy Exchange into
-                  a trusted space across communities.
-                </p>
-              </div>
-            )}
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 

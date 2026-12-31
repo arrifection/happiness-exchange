@@ -2103,17 +2103,49 @@
   color: var(--m);
 }
 
-.he-mkt .hm-community-note {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  padding: 26px;
+.he-mkt .hm-community-pillars {
+  display: grid;
+  gap: 12px;
 }
 
-.he-mkt .hm-community-note p {
-  margin-bottom: 0;
+.he-mkt .hm-pillar-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 18px 20px;
+  transition: transform 0.35s var(--ease), border-color 0.25s;
+}
+
+.he-mkt .hm-pillar-row:hover {
+  transform: translateY(-2px);
+  border-color: var(--p);
+}
+
+.he-mkt .hm-pillar-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: var(--t);
+  color: var(--pd);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.he-mkt .hm-pillar-row h3 {
+  font-size: 16px;
+  margin: 0 0 4px;
+  color: var(--n);
+}
+
+.he-mkt .hm-pillar-row p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
   color: var(--m);
-  font-size: 15.5px;
 }
 
 /* Section 6: Volunteer split */
